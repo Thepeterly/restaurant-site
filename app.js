@@ -13,17 +13,23 @@ const MENU = [
   { id: 7, part: 'From the fire', name: 'Whole roast cauliflower', price: 19, diet: ['v', 'vg', 'gf'], text: 'Almond cream, chilli, herbs.' },
   { id: 8, part: 'To finish', name: 'Burnt caramel sundae', price: 9, diet: ['v', 'nf'], text: 'Vanilla ice cream, wafer, salted caramel.', img: '1551024506-0bccd828d307' },
   { id: 9, part: 'To finish', name: 'Grilled peaches', price: 8, diet: ['v', 'vg', 'gf', 'nf'], text: 'Brown sugar, lime, mint.' },
+  { id: 10, menu: 'Weekend lunch', part: 'Weekend lunch', name: 'Fire-baked eggs', price: 14, diet: ['v', 'nf'], text: 'Tomato, peppers, herbs, grilled bread.' },
+  { id: 11, menu: 'Weekend lunch', part: 'Weekend lunch', name: 'Smoked rib roll', price: 16, diet: ['nf'], text: 'Pulled ribs, pickles, soft roll.' },
+  { id: 12, menu: 'Weekend lunch', part: 'Weekend lunch', name: 'Coal-roast grain bowl', price: 13, diet: ['v', 'vg', 'nf'], text: 'Barley, beets, greens, lemon.' },
+  { id: 13, menu: 'Drinks', part: 'Wine and cocktails', name: 'House red, glass', price: 9, diet: ['v', 'vg', 'gf', 'nf'], text: 'Soft and plummy. Served at cellar temperature.' },
+  { id: 14, menu: 'Drinks', part: 'Wine and cocktails', name: 'Smoked old fashioned', price: 13, diet: ['v', 'vg', 'gf', 'nf'], text: 'Bourbon, burnt orange, oak smoke.' },
+  { id: 15, menu: 'Drinks', part: 'Without alcohol', name: 'Charred lemonade', price: 6, diet: ['v', 'vg', 'gf', 'nf'], text: 'Grilled lemons, thyme syrup, soda.' },
 ];
 const DIET = { v: 'Vegetarian', vg: 'Vegan', gf: 'No gluten', nf: 'No nuts' };
 // Opening hours by weekday, Sunday first. null means closed.
 const HOURS = [[12, 21], null, [17, 22], [17, 22], [17, 22], [12, 23], [12, 23]];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const diets = new Set(), order = new Map();
-let split = 2, slot = '';
+let split = 2, slot = '', menu = 'Dinner';
 const clock = h => `${h % 12 || 12}${h >= 12 ? 'pm' : 'am'}`;
 
 function drawMenu() {
-  const list = MENU.filter(d => [...diets].every(x => d.diet.includes(x)));
+  const list = MENU.filter(d => (d.menu || 'Dinner') === menu && [...diets].every(x => d.diet.includes(x)));
   $('#dishes').innerHTML = [...new Set(list.map(d => d.part))].map(part => `<h3>${part}</h3>${list.filter(d => d.part === part).map(d => `<div class="dish">${d.img ? `<img src="${photo(d.img)}" alt="" loading="lazy">` : '<span class="noimg"></span>'}<div><p><b>${d.name}</b></p><p>${d.text}</p><p class="tags">${d.diet.map(x => DIET[x]).join(', ')}</p></div><div class="price">${money(d.price)}<button class="btn" data-add="${d.id}">Add</button></div></div>`).join('')}`).join('') || '<p>No dish meets all of those. Remove one filter, or tell us in your booking and the kitchen will adapt.</p>';
 }
 function totals() {
@@ -68,9 +74,10 @@ function hours() {
 }
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-diet],[data-add],[data-remove],[data-slot]');
+  const el = e.target.closest('[data-menu],[data-diet],[data-add],[data-remove],[data-slot]');
   if (!el) return;
   const d = el.dataset;
+  if (d.menu) { menu = d.menu; document.querySelectorAll('[data-menu]').forEach(b => b.setAttribute('aria-pressed', b === el)); drawMenu(); }
   if (d.diet) { diets.has(d.diet) ? diets.delete(d.diet) : diets.add(d.diet); el.setAttribute('aria-pressed', diets.has(d.diet)); drawMenu(); }
   if (d.add) { order.set(Number(d.add), (order.get(Number(d.add)) || 0) + 1); drawTable(); el.textContent = 'Added'; setTimeout(() => (el.textContent = 'Add'), 900); }
   if (d.remove) { const id = Number(d.remove); order.get(id) > 1 ? order.set(id, order.get(id) - 1) : order.delete(id); drawTable(); }
@@ -91,6 +98,14 @@ $('#event').addEventListener('submit', e => {
   if (!quote().ok) return;
   $('#quote').innerHTML += '<br><b>Request noted. This is a demo, so nothing was sent.</b>';
 });
+
+function drawGift() {
+  const f = $('#gift').elements;
+  $('#giftCard').innerHTML = `<b>Ember &amp; Salt</b><span class="big">${money(f.amount.value)}</span><span>For ${esc(f.to.value || 'someone good')}</span><i>${esc(f.msg.value)}</i>`;
+}
+$('#gift').addEventListener('input', drawGift);
+$('#gift').addEventListener('submit', e => { e.preventDefault(); $('#giftResult').textContent = 'Request noted. This is a demo, so no card was sold and nothing was sent.'; });
+drawGift();
 
 const booking = $('#booking').elements;
 booking.guests.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}</option>`).join('');

@@ -12,7 +12,8 @@
 <p class="ribbon">Demo website. Ember &amp; Salt, its menu, prices and address are made up.</p>
 <header class="nav">
   <a class="logo" href="#top">Ember &amp; Salt</a>
-  <nav><a href="#menu">Menu</a><a href="#book">Reserve</a><a href="#events">Private events</a><a href="#visit">Visit</a></nav>
+  <nav><a href="#menu">Menu</a><a href="#book">Reserve</a><a href="#events">Private events</a><a href="#story">Our kitchen</a><a href="#gifts">Gift cards</a><a href="#visit">Visit</a></nav>
+  <a class="btn primary navBook" href="#book">Book a table</a>
 </header>
 
 <section class="hero" id="top">
@@ -26,8 +27,13 @@
 </section>
 
 <main>
+  <section id="story" class="story">
+    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&q=75&fit=crop" alt="Chef finishing a plate under warm lamps" loading="lazy">
+    <div><h2>One fire, lit at noon</h2><p>We light the oak before lunch and cook on it until close. Vegetables go into the coals, fish onto the grill, and ribs sit in the smoke for twelve hours.</p><p>Order a few things for the middle of the table. It is how the kitchen likes to feed people.</p></div>
+  </section>
   <section id="menu">
-    <h2>Dinner menu</h2>
+    <h2>Menus</h2>
+    <div class="filters tabs" role="group" aria-label="Menu"><button data-menu="Dinner" aria-pressed="true">Dinner</button><button data-menu="Weekend lunch" aria-pressed="false">Weekend lunch</button><button data-menu="Drinks" aria-pressed="false">Drinks</button></div>
     <p>Add dishes to your table to see the bill before you come.</p>
     <div class="filters" role="group" aria-label="Dietary needs">
       <button data-diet="v" aria-pressed="false">Vegetarian</button>
@@ -40,6 +46,12 @@
       <aside id="table" aria-live="polite"></aside>
     </div>
   </section>
+
+  <section aria-label="Photos of the restaurant"><div class="strip">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=75&fit=crop" alt="Dining room with dark timber and warm light" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&q=75&fit=crop" alt="Tagliatelle in a pan" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=75&fit=crop" alt="Friends raising glasses of red wine" loading="lazy">
+  </div></section>
 
   <section id="book" class="band">
     <div>
@@ -78,6 +90,11 @@
         <button class="btn primary">Ask for this date</button>
       </form>
     </div>
+  </section>
+
+  <section id="gifts" class="visit">
+    <div><h2>Gift cards</h2><p>Give someone a night by the fire. Choose an amount and see the card before you send it.</p><div id="giftCard" class="gift" aria-live="polite"></div></div>
+    <form id="gift" class="card"><div class="fields"><label>Amount<select name="amount"><option>50</option><option selected>100</option><option>150</option><option>250</option></select></label><label>For<input name="to" required></label><label class="wide">Message<input name="msg" maxlength="80"></label><label class="wide">Your email<input name="email" type="email" required></label></div><button class="btn primary">Request gift card</button><p id="giftResult" aria-live="polite"></p></form>
   </section>
 
   <section id="visit" class="visit">
