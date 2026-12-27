@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Salt · Wood-fire restaurant (demo site)</title>
+<meta name="description" content="Demo restaurant website: filter the menu by diet, see your bill before you book, reserve a table and price a private event.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="ribbon">Demo website. Ember &amp; Salt, its menu, prices and address are made up.</p>
+<header class="nav">
+  <a class="logo" href="#top">Ember &amp; Salt</a>
+  <nav><a href="#menu">Menu</a><a href="#book">Reserve</a><a href="#events">Private events</a><a href="#visit">Visit</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="heroText">
+    <h1>Cooked over fire, served to share</h1>
+    <p id="openNow" class="status"></p>
+    <p>A neighbourhood kitchen where almost everything meets the flame.</p>
+    <div class="row"><a class="btn primary" href="#book">Reserve a table</a><a class="btn ghost" href="#menu">See the menu and prices</a></div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=75&fit=crop" alt="Wood-fired ribs on a board with sauce and tomatoes">
+</section>
+
+<main>
+  <section id="menu">
+    <h2>Dinner menu</h2>
+    <p>Add dishes to your table to see the bill before you come.</p>
+    <div class="filters" role="group" aria-label="Dietary needs">
+      <button data-diet="v" aria-pressed="false">Vegetarian</button>
+      <button data-diet="vg" aria-pressed="false">Vegan</button>
+      <button data-diet="gf" aria-pressed="false">No gluten</button>
+      <button data-diet="nf" aria-pressed="false">No nuts</button>
+    </div>
+    <div class="menuWrap">
+      <div id="dishes"></div>
+      <aside id="table" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="book" class="band">
+    <div>
+      <h2>Reserve a table</h2>
+      <p>Pick a day and party size, then choose a free time. Dishes on your table go with the booking.</p>
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=75&fit=crop" alt="Friends eating at a candlelit table" loading="lazy">
+    </div>
+    <form id="booking" class="card">
+      <div class="fields">
+        <label>Day<input name="day" type="date" required></label>
+        <label>Guests<select name="guests"></select></label>
+      </div>
+      <fieldset><legend>Time</legend><div id="slots" class="slots"></div></fieldset>
+      <div class="fields">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label class="wide">Allergies or occasion<input name="notes"></label>
+      </div>
+      <button class="btn primary">Reserve table</button>
+      <p id="bookResult" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="events">
+    <h2>Private events</h2>
+    <p>See a price straight away instead of waiting for a callback.</p>
+    <div class="eventWrap">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=75&fit=crop" alt="Waterside terrace set for dinner" loading="lazy">
+      <form id="event" class="card">
+        <label>Guests: <output id="guestOut"></output><input name="guests" type="range" min="10" max="80" step="5" value="25"></label>
+        <label>Space<select name="space"><option value="0">Back room, up to 30</option><option value="400">Terrace, up to 50</option><option value="1500">Whole restaurant, up to 80</option></select></label>
+        <label>Food<select name="food"><option value="45">Sharing feast, $45 each</option><option value="68">Three courses, $68 each</option><option value="28">Fire snacks and bites, $28 each</option></select></label>
+        <label class="check"><input type="checkbox" name="drinks"> Add drinks package, $30 each</label>
+        <p id="quote" aria-live="polite"></p>
+        <label>Email<input name="email" type="email" required></label>
+        <button class="btn primary">Ask for this date</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div><h2>Visit</h2><p>18 Lantern Street, Old Town<br><a href="tel:+15550104400">(555) 010-4400</a></p><p class="muted">Step-free entrance. High chairs available. Walk-ins welcome at the bar.</p></div>
+    <table id="hours"></table>
+  </section>
+</main>
+<footer>Ember &amp; Salt is a demo. Photos from Unsplash. Nothing you send here leaves your browser.</footer>
+<div class="mobileBar"><a class="btn primary" href="#book">Reserve</a><a class="btn" href="tel:+15550104400">Call</a></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Ember & Salt (demo)","servesCuisine":"Wood-fired","priceRange":"$$","acceptsReservations":true,"telephone":"+1-555-010-4400","address":{"@type":"PostalAddress","streetAddress":"18 Lantern Street","addressLocality":"Old Town"}}</script>
+<script src="app.js"></script>
+</body>
+</html>
